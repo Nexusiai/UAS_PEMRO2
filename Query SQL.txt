@@ -1,0 +1,45 @@
+DROP DATABASE IF EXISTS uas_pem2;
+CREATE DATABASE uas_pem2;
+USE uas_pem2;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('Barista', 'Manager', 'Owner') NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE menu_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_item VARCHAR(100) UNIQUE NOT NULL,
+    harga_beli DECIMAL(10,2) NOT NULL,
+    harga_jual DECIMAL(10,2) NOT NULL,
+    stok INT DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE penjualan (
+    id_penjualan INT AUTO_INCREMENT PRIMARY KEY,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    total_bayar DECIMAL(10,2) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE riwayat_stok (
+    id_stok INT AUTO_INCREMENT PRIMARY KEY,
+    id_item INT,
+    qty INT,
+    tipe_perubahan ENUM('Masuk', 'Keluar') NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_item) REFERENCES menu_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE riwayat_waste (
+    id_waste INT AUTO_INCREMENT PRIMARY KEY,
+    id_item INT,
+    qty INT,
+    loss_nilai DECIMAL(10,2) NOT NULL,
+    tanggal TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_item) REFERENCES menu_items(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+INSERT INTO users (username, password, role) VALUES 
+('barista', '123', 'Barista'), ('manager', '123', 'Manager'), ('owner', '123', 'Owner');
